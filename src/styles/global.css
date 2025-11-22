@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+@theme inline {
+    --font-sans: var(--font-google-sans-flex);
+    --font-mono: var(--font-google-sans-code);
+}
+
+:root {
+  --pattern-fg: color-mix(in oklab, var(--color-white) /* #fff = #ffffff */ 10%, transparent);
+}
+
+
+
+@layer base {
+  body {
+    @apply bg-[#0E0E10] text-white;
+  }
+}
+
+@utility screen-line-before {
+  @apply relative before:absolute before:top-0 before:-left-[100vw] before:-z-1 before:h-px before:w-[200vw];
+  @apply before:border-b before:border-dashed before:border-b-(--pattern-fg);
+}
+
+@utility screen-line-after {
+  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:-z-1 after:h-px after:w-[200vw];
+  @apply after:border-b after:border-dashed after:border-b-(--pattern-fg);
+}
+
+@utility container {
+  @apply mx-auto w-full max-w-3xl max-md:px-2 max-lg:px-4;
+}
+
+[class*="stack"] {
+  color: white;
+}
+
